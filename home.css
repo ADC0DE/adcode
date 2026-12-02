@@ -17,6 +17,11 @@ body.page-home .gnb {
   padding-bottom: 10px;
 }
 
+body.page-home .footer .left img {
+  height: 36px;
+  opacity: 1;
+}
+
 body.page-home .home-btn--fill {
   background: var(--home-pill-fill);
   color: var(--home-red);

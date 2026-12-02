@@ -1,0 +1,399 @@
+/* Medical Marketing — adapted from 시안 v12 (md- prefix). Site GNB/footer kept. */
+body.page-medical .gnb {
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(12px);
+}
+body.page-medical {
+  background: #fafafa;
+  color: #111;
+}
+/* 본문은 밝은 배경, 푸터는 다른 서브페이지와 같은 다크 바 */
+body.page-medical .footer {
+  background: #0a0a0a;
+  color: #6b6b6b;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+body.page-medical .footer .right a:hover {
+  color: #fff;
+}
+/* =========================================================
+   ADCODE · 병원 마케팅 서브페이지 (시안 v12)
+   1 토큰 · 2 기본 · 3 공통 요소 · 4 GNB · 5 HERO · 5-2 원장님의 생각(검정 띠) · 6 PATIENT JOURNEY · 7 WHY ADCODE
+   8 PRODUCTS · 9 CONTACT · 10 푸터 · 11 등장 모션 · 12 반응형 · 13 모션 줄이기
+   페이지 전용 클래스는 모두 md- 로 시작합니다.
+   가로줄로 내용을 나누지 않습니다. 남긴 선은 계단의 단(JOURNEY), WHY 탭 위 한 줄(메인 OUR VALUE와 같음)뿐입니다.
+   ========================================================= */
+
+/* ---------- 1. 토큰 (메인 페이지와 같은 값) ---------- */
+body.page-medical{
+  --red:#C8181F;
+  --red-hi:#E63946;
+  --ink:#111111;
+  --black:#0A0A0A;
+  --paper:#F3F2ED;
+  --snow:#FAFAFA;
+  --text:#444444;
+  --mute:#6B6B6B;
+  --ash:#B0B0B0;
+  --pale:#A09F99;
+  --rule:rgba(17,17,17,.12);
+  --rule-2:rgba(17,17,17,.26);
+  --line:rgba(255,255,255,.18);
+  --pad:clamp(20px,3.125vw,40px);
+  --wrap:1400px;          /* 본문 폭 */
+  --wrap-wide:1674px;     /* GNB · 히어로 폭 */
+  --gnb-h:90px;
+  --sec-y:clamp(72px,min(8.4vw,12vh),132px);
+  --ease:cubic-bezier(.2,.7,.15,1);
+}
+
+/* ---------- 2. 기본 (단독 미리보기용. 사이트에 붙일 때 전역 규칙과 겹치는지 확인) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html.page-medical-root{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body.page-medical{margin:0;background:var(--snow)}
+.md{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px;line-height:1.6;color:var(--ink);
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+}
+.md :where(h1,h2,h3,h4,p,ul,ol,dl,dt,dd){margin:0}
+.md :where(ul,ol){padding:0;list-style:none}
+.md :where(a){color:inherit;text-decoration:none}
+.md :where(button){font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
+.md :where(em,i){font-style:normal}
+.md :where(img,svg){display:block}
+.md :focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.md section[id]{scroll-margin-top:var(--gnb-h)}
+.md-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 3. 공통 요소 ---------- */
+.md-wrap{width:100%;max-width:calc(var(--wrap) + var(--pad) * 2);margin:0 auto;padding:0 var(--pad)}
+.md-sec{padding:var(--sec-y) 0;background:var(--snow)}
+.md-sec--paper{background:var(--paper)}
+
+/* 섹션 라벨: 짧은 레드 대시 + 대문자 */
+.md-label{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;line-height:1.3;color:var(--red)}
+.md-label::before{content:"";display:block;width:28px;height:3px;margin-bottom:14px;background:var(--red)}
+.md-label span{margin-left:.5em;letter-spacing:.02em;color:var(--ink)}
+.md-label span::before{content:"/";margin-right:.5em;color:var(--red)}
+
+.md-h2{margin-top:clamp(18px,1.8vw,28px);font-size:clamp(32px,4.4vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.md-h2 em{color:var(--red)}
+.md-dot{color:var(--red)}
+.md-lead{font-size:clamp(17px,1.35vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.5}
+.md-lead em{color:var(--red)}
+.md-body{font-size:clamp(15px,1.05vw,17px);line-height:1.75;color:var(--text)}
+
+/* 알약 버튼 */
+.md-btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;transition:background .25s}
+.md .md-btn{color:#fff}
+.md-btn:hover{background:var(--red-hi)}
+.md-btn svg{width:16px;height:16px;flex:none}
+
+/* 얇은 대괄호 */
+.md-br{font-weight:300;opacity:.6}
+
+/* 표시(알약): 심의 고려 / AI 검색 대응 */
+.md-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.md-tag{display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--rule-2);border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;color:var(--ink)}
+.md-tag--ai{border-color:var(--red);color:var(--red)}
+.md-tag--key{border-color:var(--ink);background:var(--ink);color:#fff}
+
+/* ---------- 4. GNB (사이트 공통 헤더가 있으면 그것으로 교체) ---------- */
+.md-gnb{position:fixed;inset:0 0 auto;z-index:60;height:var(--gnb-h);background:rgba(10,10,10,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fafafa}
+.md-gnb__in{display:flex;align-items:center;height:100%;max-width:calc(var(--wrap-wide) + var(--pad) * 2);margin:0 auto;padding:0 var(--pad)}
+.md-gnb__logo{flex:none}
+.md-gnb__logo img{width:auto;height:30px}
+.md-gnb__nav{display:flex;align-items:center;gap:clamp(20px,3vw,48px);margin-left:auto}
+.md-gnb__link{display:flex;flex-direction:column;align-items:center;line-height:1.15;white-space:nowrap;opacity:.72;transition:opacity .2s}
+.md-gnb__link:hover,.md-gnb__link[aria-current]{opacity:1}
+.md-gnb__link b{font-size:14.5px;font-weight:700}
+.md-gnb__link span{margin-top:3px;font-size:11.5px;font-weight:500;color:#d9d9d9}
+.md-gnb__cta{display:inline-flex;align-items:center;flex:none;height:34px;margin-left:clamp(20px,3vw,48px);padding:0 16px;border-radius:999px;background:var(--red);font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap;transition:background .25s}
+.md-gnb__cta:hover{background:var(--red-hi)}
+.md-gnb__cta svg{width:.6em;height:.6em;margin-left:.5em;fill:currentColor}
+.md-gnb__toggle{display:none}
+
+/* ---------- 5. HERO: 병원 로비 영상을 전면에 깔고 그 위에 글자. 밝은 톤을 지키려고 영상 위에 종이색 막을 왼쪽이 진하게 덮습니다.
+   넓은 화면에서는 아래 검정 띠와 합쳐 첫 화면 한 장. 여백과 글자 크기는 화면 높이(vh)에도 맞춰 줄어듭니다 ---------- */
+.md-first{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.md-hero{position:relative;isolation:isolate;overflow:hidden;flex:1 0 auto;display:flex;padding-top:var(--gnb-h);background:var(--paper)}
+.md-hero__video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.md-hero::before{   /* 종이색 막: 글자가 놓이는 왼쪽은 진하게, 오른쪽은 영상이 보이게 */
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(243,242,237,.9) 0%,rgba(243,242,237,.8) 32%,rgba(243,242,237,.38) 64%,rgba(243,242,237,.1) 100%);
+}
+.md-hero__in{
+  display:grid;grid-template-rows:1fr auto;gap:clamp(14px,2.2vh,28px);
+  width:100%;max-width:calc(var(--wrap-wide) + var(--pad) * 2);
+  margin:0 auto;padding:clamp(20px,min(2.6vw,calc(6vh - 16px)),44px) var(--pad) clamp(16px,min(1.8vw,calc(4.4vh - 12px)),30px);
+}
+.md-hero__main{align-self:center}
+.md-hero__lead{margin-top:clamp(14px,min(1.5vw,calc(3.6vh - 9px)),26px);font-size:clamp(20px,min(2.5vw,calc(6.6vh - 14px)),48px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+.md-hero__title{margin-top:.1em;font-size:clamp(44px,min(5.6vw,calc(15vh - 34px)),108px);font-weight:800;letter-spacing:-.035em;line-height:1.14}
+.md-hero__title span:last-child{display:block}
+.md-hero__title em{color:var(--red)}
+.md-hero .md-btn{margin-top:clamp(22px,min(2.3vw,4.4vh),44px)}
+.md-hero__foot{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;min-height:36px}
+.md-hero__keys{display:flex;flex-wrap:wrap;font-size:13px;font-weight:600;line-height:1.9;color:var(--text)}
+.md-hero__keys li:not(:last-child)::after{content:"/";margin:0 .7em;font-weight:700;color:var(--red)}
+.md-hero__pause{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(17,17,17,.34);border-radius:50%;background:rgba(243,242,237,.62);color:var(--ink);cursor:pointer;transition:border-color .25s,background .25s}
+.md-hero__pause:hover{border-color:var(--ink);background:rgba(243,242,237,.9)}
+.md-hero__pause svg{width:12px;height:12px}
+.md-hero__ic-play{display:none}
+.md-hero__pause.is-paused .md-hero__ic-pause{display:none}
+.md-hero__pause.is-paused .md-hero__ic-play{display:block}
+
+/* ---------- 5-2. 원장님의 생각: 히어로와 JOURNEY 사이의 검정 띠. 서브 구간이라 낮고 작게 ---------- */
+.md-thought{background:var(--ink);color:#fff}
+.md-thought__in{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,33vw,580px);gap:0 clamp(32px,5vw,96px);align-items:center;
+  max-width:calc(var(--wrap-wide) + var(--pad) * 2);
+  margin:0 auto;padding:clamp(20px,min(2.4vw,calc(5.9vh - 16px)),44px) var(--pad) clamp(22px,min(2.6vw,calc(6.2vh - 15px)),48px);
+}
+.md-thought__tag{grid-area:1 / 1}
+.md-pill{display:inline-flex;align-items:center;height:32px;padding:0 15px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.md-thought__q{grid-area:2 / 1;margin-top:clamp(12px,1vw,18px);font-size:clamp(24px,2.25vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.3}
+.md-thought__sub{grid-area:3 / 1;margin-top:clamp(6px,.5vw,10px);font-size:clamp(14px,1vw,16px);line-height:1.7;color:var(--ash)}
+.md-thought__q span,.md-thought__sub span{display:inline-block}   /* 줄이 바뀔 때는 문장 단위로 */
+.md-search__cap{grid-area:1 / 2;font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--ash)}
+.md-search__bar{grid-area:2 / 2;display:flex;align-items:center;gap:14px;height:clamp(48px,3.3vw,60px);margin-top:clamp(12px,1vw,18px);padding:0 clamp(18px,1.5vw,24px);border:1px solid rgba(255,255,255,.34);border-radius:999px;font-size:clamp(15px,1.2vw,20px);font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.md-search__bar svg{width:1.1em;height:1.1em;flex:none;color:var(--ash)}
+.md-search__caret{flex:none;width:2px;height:1.15em;margin-left:-10px;background:var(--red-hi);animation:mdBlink 1s steps(1) infinite}
+@keyframes mdBlink{50%{opacity:0}}
+
+/* ---------- 6. PATIENT JOURNEY: 제안서의 계단 5단 ---------- */
+.md-journey__in{position:relative;display:grid}
+.md-journey__head,.md-stairs{grid-area:1 / 1}
+.md-journey__head{position:relative;z-index:1;align-self:start;width:58%}
+.md-journey__head .md-body{margin-top:clamp(16px,1.6vw,24px);max-width:66%}   /* 1~2단 폭 안에 */
+.md-stairs{
+  --rise:clamp(44px,min(4.3vw,6.9vh),74px);   /* 한 단 높이 */
+  --clear:320px;                   /* 제목 높이 + 여백. 스크립트가 실제 값으로 맞춤 */
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(16px,2vw,32px);align-items:start;
+}
+.md-step{position:relative;margin-top:max(0px,calc(var(--clear) + (3 - var(--i)) * var(--rise)));padding-top:16px;border-top:4px solid var(--ink);transition:border-color .5s}
+.md-step::before{content:"";position:absolute;left:0;top:-9px;width:14px;height:14px;border-radius:50%;background:var(--red);opacity:0;transition:opacity .5s}
+.md-step__no{display:block;font-size:14px;font-weight:800;line-height:1.2;color:var(--mute);transition:color .5s}
+.md-step__verb{display:block;margin:6px 0 14px;font-size:clamp(26px,2.7vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
+.md-step ul{font-size:clamp(14px,1vw,16px);line-height:1.9;color:var(--mute);transition:color .5s}
+.md-step.is-on{border-top-color:var(--red)}
+.md-step.is-on::before{opacity:1}
+.md-step.is-on .md-step__no{color:var(--red)}
+.md-step.is-on ul{color:var(--ink)}
+.md-journey__close{position:absolute;right:0;bottom:0;width:calc(40% - clamp(16px,2vw,32px) * .6)}
+.md-journey__close .md-lead{margin-top:10px;font-size:clamp(18px,1.6vw,26px);line-height:1.45}
+
+/* ---------- 7. WHY ADCODE: 유일한 블랙 섹션 (메인 OUR VALUE 문법) ---------- */
+.md-why{display:flex;min-height:calc(100vh - var(--gnb-h));min-height:calc(100svh - var(--gnb-h));background:var(--ink);color:#fff}
+.md-why .md-wrap{display:flex;flex-direction:column}
+.md-why .md-label,.md-why .md-dot,.md-why__say em{color:var(--red-hi)}
+.md-why .md-label::before{background:var(--red-hi)}
+.md-why__stage{display:grid;flex:1;align-items:center;margin-top:clamp(28px,3vw,48px)}
+.md-why__item{grid-area:1 / 1;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.md-why__item.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
+.md-why__say{font-size:clamp(34px,5.4vw,100px);font-weight:700;letter-spacing:-.035em;line-height:1.2}
+.md-why__say .md-br{margin:0 .06em}
+.md-why__body{margin-top:clamp(24px,2.6vw,44px);max-width:46em;font-size:clamp(15px,1.1vw,18px);line-height:1.8;color:#C9C9C9}
+.md-why__note{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--ash)}
+.md-why .md-tag{border-color:rgba(255,255,255,.5);color:#fff}
+.md-why .md-tag--ai{border-color:var(--red-hi);color:var(--red-hi)}
+.md-why__tabs{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:clamp(28px,3.4vw,56px);padding-top:20px;border-top:1px solid var(--line)}
+.md-why__bar{position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--red-hi);transform:scaleX(0);transform-origin:0 50%}
+.md-why__bar.is-run{animation:mdFill var(--dur,7s) linear forwards}
+@keyframes mdFill{to{transform:scaleX(1)}}
+.md-why__tab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ash);transition:color .25s,border-color .25s}
+.md .md-why__tab{color:var(--ash)}
+.md-why__tab small{font-size:12px;font-weight:500;opacity:.7}
+.md-why__tab:hover{color:#fff}
+.md .md-why__tab[aria-selected="true"]{border-color:var(--red-hi);color:#fff}
+
+/* ---------- 8. PRODUCTS: 상품 13개를 그림 타일로 펼쳐 놓음. 누르는 장치 없이 한눈에.
+   넓은 화면은 타일 5칸 × 3줄(마지막 줄의 남는 두 칸에 한 문장). 타일 색은 PART별: 필수 검정 / 마케팅 종이색 / 선택 흰 바탕 + 테두리.
+   타일의 그림은 이미지 파일이 아니라 SVG 도형입니다. 색은 타일이 정한 변수(--g --ga --gb --tile)를 따릅니다 ---------- */
+.md-prod__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.md-prod__key{display:flex;flex-wrap:wrap;gap:6px 22px;padding-bottom:clamp(4px,.7vw,12px);font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--ink)}
+.md-key{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.md-key::before{content:"";flex:none;width:13px;height:13px;background:var(--ink)}
+.md-key--2::before{background:#ECEAE2;box-shadow:inset 0 0 0 1px #CFCCC2}
+.md-key--3::before{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.md-prod__board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,.7vw,12px);margin-top:clamp(32px,min(3vw,5.6vh),52px)}
+.md-prod__catch{grid-column:span 2;align-self:end;padding:0 0 clamp(2px,.5vw,10px) clamp(14px,1.6vw,28px);font-size:clamp(24px,2.4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.32}
+.md-prod__catch span{display:block}
+.md-tile__say span{display:inline-block}   /* 줄이 바뀔 때는 구 단위로 */
+
+/* 타일 */
+.md-tile{
+  --tile:#ECEAE2;--fg:var(--ink);--sub:var(--mute);--g:var(--ink);--ga:var(--red);--gb:#C4C1B6;
+  container-type:inline-size;position:relative;display:flex;flex-direction:column;overflow:hidden;
+  padding:clamp(14px,1.15vw,20px);background:var(--tile);color:var(--fg);
+}
+.md-tile--1{--tile:var(--ink);--fg:#fff;--sub:rgba(255,255,255,.64);--g:#fff;--ga:var(--red-hi);--gb:#555}
+.md-tile--3{--tile:#fff;--g:var(--red);--ga:var(--ink);--gb:#D5D2C8;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.md-tile__art{position:relative;aspect-ratio:1.8 / 1;margin-bottom:clamp(12px,1vw,18px)}
+.md-tile .md-tags{position:absolute;top:0;right:0;flex-direction:column;align-items:flex-end;gap:5px}
+.md-tile .md-tag{height:22px;padding:0 9px;font-size:11px;background:var(--tile)}
+.md-tile--1 .md-tag{border-color:rgba(255,255,255,.5);color:#fff}
+.md-tile--1 .md-tag--ai{border-color:var(--red-hi);color:var(--red-hi)}
+.md-tile__name{font-size:clamp(17px,1.12vw,20.5px);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.md-tile__say{margin-top:4px;font-size:13px;line-height:1.5;color:var(--sub)}
+
+/* 그림 기호. --g 주 색 / --ga 강조색 / --gb 뒤로 밀린 그림자 색 / --tile 타일 바탕(뚫린 자리) */
+.md-pic{position:absolute;left:0;top:0;width:auto;height:100%;aspect-ratio:1 / 1;overflow:visible}
+.md-pic .md-fg{fill:var(--g)}
+.md-pic .md-fa{fill:var(--ga)}
+.md-pic .md-fs{fill:var(--gb)}
+.md-pic .md-fk{fill:var(--tile)}
+.md-pic .md-lg,.md-pic .md-la,.md-pic .md-ls,.md-pic .md-lk{fill:none}
+.md-pic .md-lg{stroke:var(--g)}
+.md-pic .md-la{stroke:var(--ga)}
+.md-pic .md-ls{stroke:var(--gb)}
+.md-pic .md-lk{stroke:var(--tile)}
+.md-pic .md-sh{transition:transform .5s var(--ease)}
+
+/* 타일이 좁으면 표시를 짧게(심의 / AI) 하고 그림 자리를 조금 높게, 타일이 넓으면(태블릿 2칸) 그림 자리를 낮게 */
+@container (max-width:215px){
+  .md-tile__art{aspect-ratio:1.6 / 1}
+  .md-tile .md-tag{height:20px;padding:0 7px;font-size:0}
+  .md-tile .md-tag::before{content:attr(data-s);font-size:10.5px}
+}
+@container (min-width:300px){
+  .md-tile__art{aspect-ratio:2.5 / 1}
+}
+@media (hover:hover){
+  .md-tile:hover .md-pic .md-sh{transform:translate(4px,4px)}
+}
+
+/* ---------- 9. CONTACT: 맺음 문장 + 오른쪽 바로가기 메뉴 ---------- */
+.md-contact{padding:calc(var(--sec-y)*.72) 0}
+.md-contact__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,6vw,120px);align-items:stretch}
+.md-contact .md-label{margin-bottom:clamp(18px,1.8vw,28px)}
+.md-contact .md-h2{margin-top:0}
+.md-contact .md-body{margin-top:clamp(20px,2vw,32px)}
+.md-contact__act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:clamp(28px,3vw,48px)}
+.md-menu{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:clamp(2px,.4vw,6px);font-size:clamp(20px,2.1vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.35;text-align:right}
+.md-menu a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:color .2s}
+.md-menu a:hover,.md-menu a[aria-current]{color:var(--red)}
+.md-menu a{gap:.25em}
+.md-menu i{margin-left:-.25em;color:var(--red)}
+.md-menu svg{width:.8em;height:.8em;color:var(--red)}
+
+/* ---------- 10. 푸터 (사이트 공통 푸터가 있으면 그것으로 교체) ---------- */
+.md-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding:22px var(--pad);background:#fff;font-size:12px;color:var(--mute)}
+.md-foot b{font-size:15px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.md-foot b i{color:var(--red)}
+.md-foot a:hover{color:var(--ink)}
+
+/* ---------- 11. 등장 모션: 28px 아래에서 0.9초 (메인과 같음) ---------- */
+.js .md-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .md-rv.is-in{opacity:1;transform:none}
+
+/* 스크립트가 꺼져 있으면 숨겨 둔 내용(원칙 2·3, 나머지 상품 설명)을 모두 펼쳐 둔다 */
+html:not(.js) .md-why__item{grid-area:auto;opacity:1;visibility:visible;transform:none;margin-bottom:56px}
+html:not(.js) .md-why__tabs{display:none}
+
+/* ---------- 12. 반응형 ---------- */
+@media (max-width:1280px){
+  .md-gnb__nav{gap:22px}
+  .md-gnb__cta{margin-left:22px}
+}
+@media (min-width:1000px){
+  /* PRODUCTS: 5칸 × 3줄. 세 줄의 높이를 같게 */
+  .md-prod__board{grid-auto-rows:1fr}
+}
+@media (max-width:999px){
+  /* PRODUCTS: 타일 4칸. 마지막 줄은 타일 1칸 + 한 문장 3칸 */
+  .md-prod__board{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .md-prod__catch{grid-column:span 3}
+}
+@media (max-width:759px){
+  /* PRODUCTS: 타일 3칸. 마지막 줄은 타일 1칸 + 한 문장 2칸 */
+  .md-prod__board{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(26px,5vw,40px)}
+  .md-prod__catch{grid-column:span 2;padding-left:14px;font-size:clamp(20px,3.6vw,26px)}
+  .md-prod__key{font-size:13px;gap:6px 16px}
+  .md-tile__say{font-size:12.5px}
+}
+@media (max-width:559px){
+  /* PRODUCTS: 타일 2칸. 마지막 줄은 타일 1칸 + 한 문장 1칸 */
+  .md-prod__board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .md-prod__catch{grid-column:span 1;padding:0 0 4px 12px;font-size:clamp(16px,4.7vw,22px);line-height:1.42}
+}
+@media (max-width:1000px){
+  .md-contact__grid{grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(44px,8vw,64px)}
+  .md-menu{flex-direction:row;justify-content:flex-start;flex-wrap:wrap;align-items:center;gap:4px clamp(18px,3vw,32px);font-size:clamp(15px,2.4vw,20px);line-height:1.6;text-align:left}
+  body.page-medical{--gnb-h:64px}
+  /* GNB: 햄버거 */
+  .md-gnb__logo img{height:26px}
+  .md-gnb__nav{position:absolute;inset:100% 0 auto;display:block;max-height:calc(100vh - var(--gnb-h));margin:0;padding:6px var(--pad) 26px;overflow:auto;background:#111;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .md-gnb.is-open .md-gnb__nav{opacity:1;visibility:visible;transform:none}
+  .md-gnb__link{flex-direction:row;align-items:baseline;gap:10px;padding:13px 0;opacity:1}
+  .md-gnb__link b{font-size:17px}
+  .md-gnb__link span{margin-top:0;font-size:13px}
+  .md-gnb__cta{margin-left:auto}
+  .md-gnb__toggle{position:relative;display:block;flex:none;width:44px;height:44px;margin:0 -10px 0 6px}
+  .md-gnb__toggle i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;transition:transform .25s,opacity .2s}
+  .md-gnb__toggle i:nth-child(1){top:15px}
+  .md-gnb__toggle i:nth-child(2){top:21px}
+  .md-gnb__toggle i:nth-child(3){top:27px}
+  .md-gnb.is-open .md-gnb__toggle i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .md-gnb.is-open .md-gnb__toggle i:nth-child(2){opacity:0}
+  .md-gnb.is-open .md-gnb__toggle i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* HERO: 영상은 위쪽 창으로 또렷이 보이고, 아래로 갈수록 종이색으로 바뀌며 그 자리에서 글자가 시작(제목 3줄). 검정 띠도 한 단으로 */
+  .md-first{min-height:0}
+  .md-hero{display:block;--vid-h:min(62vw,440px)}
+  .md-hero__video{inset:0 0 auto 0;height:calc(var(--gnb-h) + var(--vid-h));object-position:58% 100%}
+  .md-hero::before{background:linear-gradient(180deg,rgba(243,242,237,.04) 0,rgba(243,242,237,.04) calc(var(--gnb-h) + var(--vid-h) * .56),var(--paper) calc(var(--gnb-h) + var(--vid-h) - 1px),var(--paper) 100%)}
+  .md-hero__in{display:block;padding:calc(var(--vid-h) * .9) var(--pad) 28px}
+  .md-hero__lead{font-size:clamp(19px,5.3vw,36px)}
+  .md-hero__title{font-size:clamp(40px,11.6vw,92px)}
+  .md-hero__title span{display:block}
+  .md-hero .md-btn{margin-top:clamp(24px,5vw,40px)}
+  .md-hero__foot{display:block;min-height:0;margin-top:36px}
+  .md-hero__pause{position:absolute;top:calc(var(--gnb-h) + 14px);right:var(--pad)}
+  .md-thought__in{display:block;padding:34px var(--pad) 38px}
+  .md-thought__q{margin-top:14px;font-size:clamp(22px,5.4vw,30px)}   /* 구간 제목(md-h2)보다 작게 */
+  .md-thought__sub{margin-top:10px}
+  .md-search__cap{margin-top:26px}
+  .md-search__bar{max-width:560px;height:52px;margin-top:10px;font-size:16px}
+
+  /* JOURNEY: 계단을 세로로. 한 단씩 오른쪽으로 들여쓰기 */
+  .md-journey__in{display:block}
+  .md-journey__head{width:auto}
+  .md-journey__head .md-body{max-width:none}
+  .md-stairs{display:block;margin-top:44px}
+  .md-step{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:0 20px;margin:0 0 0 calc((var(--i) - 1) * 5%);padding:14px 0 22px}
+  .md-step__no{grid-column:1 / -1}
+  .md-step__verb{margin:4px 0 0}
+  .md-step ul{padding-top:.5em}
+  .md-journey__close{position:static;width:auto;margin-top:36px}
+
+  /* WHY */
+  .md-why{min-height:0}
+  .md-why__stage{margin-top:36px;align-items:start}
+  .md-why__say{font-size:clamp(30px,7.2vw,64px)}
+
+  /* PRODUCTS: 탭으로 묶음을 고르고, 이름을 누르면 설명이 펼쳐짐 */
+
+  /* CONTACT */
+}
+@media (max-width:760px){
+  .md-hero__keys{font-size:12.5px}
+}
+@media (max-width:560px){
+  body.page-medical{--sec-y:72px}
+  .md-h2{font-size:clamp(28px,8.6vw,40px)}
+  .md-gnb__cta{height:32px;padding:0 13px;font-size:13px}
+  .md-thought__sub{display:none}
+  .md-step{grid-template-columns:minmax(0,1fr);margin-left:calc((var(--i) - 1) * 4%)}
+  .md-why__tab{height:36px;padding:0 13px;font-size:14px}
+  .md-contact__act .md-btn{width:100%;justify-content:center}
+}
+
+/* ---------- 13. 모션 줄이기 ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.page-medical-root{scroll-behavior:auto}
+  .md *,.md *::before,.md *::after{animation:none !important;transition:none !important}
+  .js .md-rv{opacity:1;transform:none}
+}

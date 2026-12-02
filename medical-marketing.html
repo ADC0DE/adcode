@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko" class="page-medical-root">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="병원은 진료에만 집중할 수 있게. 필수 채널 세팅부터 콘텐츠, 광고, 의료광고 심의 대행까지 환자 유입의 모든 단계를 설계하는 애드코드의 병원 마케팅.">
+  <link rel="icon" href="adcode_fabicon.jpg" type="image/jpeg">
+  <meta property="og:image" content="https://adcode.co.kr/adcode_logo.jpg">
+  <title>병원 마케팅 | 애드코드(ADCODE)</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script>document.documentElement.className += ' js';</script>
+
+  <link rel="stylesheet" href="/style.css?v=nav-bilingual" />
+  <link rel="stylesheet" href="/medical-marketing.css?v=footer" />
+  <link rel="stylesheet" href="/contact-modal.css?v=3" />
+  <script src="/nav.js" defer></script>
+</head>
+
+<body class="page-medical" data-contact-service="병원 마케팅">
+
+  <header class="gnb" data-screen-label="GNB">
+    <a href="/" class="brand" aria-label="ADCODE home">
+      <img src="/public/logo/ad_code_logo.png" alt="애드코드 ADCODE" />
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="/media-network">
+        <span class="nav-link__en">Media Network</span>
+        <span class="nav-link__ko">미디어 네트워크</span>
+      </a>
+      <a class="nav-link" href="/total-marketing">
+        <span class="nav-link__en">Total Marketing</span>
+        <span class="nav-link__ko">종합 마케팅</span>
+      </a>
+      <a class="nav-link" href="/viral">
+        <span class="nav-link__en">Viral</span>
+        <span class="nav-link__ko">바이럴</span>
+      </a>
+      <a class="nav-link" href="/brand-namuwiki">
+        <span class="nav-link__en">Wiki</span>
+        <span class="nav-link__ko">나무위키</span>
+      </a>
+      <a class="nav-link is-active" href="/medical-marketing" aria-current="page">
+        <span class="nav-link__en">Medical Marketing</span>
+        <span class="nav-link__ko">병원 마케팅</span>
+      </a>
+    </nav>
+
+    <a href="#contact" class="gnb-contact home-btn home-btn--fill" data-open-contact>
+      <span>CONTACT</span>
+      <span class="ext" aria-hidden="true">↗</span>
+    </a>
+
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="md">
+<main id="main">
+
+<!-- ===== 01 HERO — 제안서 1~2쪽. 병원 로비 영상을 전면에 깔고 그 위에 글자를 올림(영화 페이지와 같은 방식, 이 페이지는 밝은 톤).
+     넓은 화면에서는 바로 아래 검정 띠와 합쳐 첫 화면 한 장이 됩니다 ===== -->
+<div class="md-first">
+<section class="md-hero" id="top">
+  <!-- TODO: 배경 영상은 전달받은 파일(15초)을 소리 없이, 끝과 처음이 이어지게 다시 인코딩한 것입니다(media/hero.mp4 약 1.2MB, 13.6초 반복).
+       영상을 바꿀 때는 media/hero.mp4 와 첫 장면 이미지 media/hero.jpg 두 파일만 교체하면 됩니다. 게시 전 영상 사용 권리 확인 -->
+  <video class="md-hero__video" id="mdHeroVideo" autoplay muted loop playsinline preload="auto" poster="/public/medical/hero.jpg" aria-hidden="true" tabindex="-1">
+    <source src="/public/medical/hero.mp4" type="video/mp4">
+  </video>
+  <div class="md-hero__in">
+    <div class="md-hero__main">
+      <p class="md-label md-rv">MEDICAL MARKETING</p>
+      <p class="md-hero__lead md-rv" style="--d:.08s">병원은 진료에만 집중할 수 있게,</p>
+      <h1 class="md-hero__title md-rv" style="--d:.16s"><span>환자 유입의</span> <span><em>모든 단계를</em></span> <span>설계합니다<i class="md-dot">.</i></span></h1>
+      <a class="md-btn md-rv" style="--d:.24s" href="#contact" data-open-contact>병원 마케팅 상담하기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="md-hero__foot">
+      <!-- TODO: 키워드 줄은 제가 고른 다섯 개입니다. "병원 브랜딩 구축"만 메모해 두신 문구 -->
+      <ul class="md-hero__keys md-rv" style="--d:.34s">
+        <li>병원 브랜딩 구축</li>
+        <li>필수 채널 세팅</li>
+        <li>콘텐츠 제작</li>
+        <li>광고 운영</li>
+        <li>의료광고 심의 대행</li>
+      </ul>
+      <button class="md-hero__pause" id="mdHeroPause" type="button" aria-label="배경 영상 일시정지" title="배경 영상 일시정지">
+        <svg class="md-hero__ic-pause" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 2.2v7.6M8.5 2.2v7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="md-hero__ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.3l5.4 3.7L4 9.7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 원장님의 생각 — 제안서 2쪽. 히어로와 JOURNEY 사이에 끼운 검정 띠(서브 구간). 왼쪽: 원장님의 생각 / 오른쪽: 환자의 검색창 ===== -->
+<section class="md-thought" id="thought" aria-label="많은 원장님의 생각">
+  <div class="md-thought__in">
+    <p class="md-thought__tag md-rv"><span class="md-pill">많은 원장님의 생각</span></p>
+    <p class="md-thought__q md-rv" style="--d:.08s"><span>진료만 잘하면</span> <span>환자가 알아서 찾아오지 않나?</span></p>
+    <p class="md-thought__sub md-rv" style="--d:.16s"><span>진료 실력도, 인테리어도, 직원 친절도 신경 썼습니다.</span> <span>그런데 대기실은 예전 같지 않으시다면.</span></p>
+    <!-- TODO: 검색창과 검색어 예시는 추가한 연출입니다. 검색어는 스크립트 맨 위 words 에서 바꿉니다 -->
+    <p class="md-search__cap md-rv" style="--d:.12s" aria-hidden="true">지금 이 순간, 환자의 검색창</p>
+    <div class="md-search__bar md-rv" style="--d:.2s" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.6" cy="8.6" r="5.8"/><path d="M13 13l5 5"/></svg>
+      <span id="mdType">우리 동네 피부과</span><i class="md-search__caret"></i>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== 02 PATIENT JOURNEY — 제안서 2쪽 본문 + 3쪽 계단 ===== -->
+<section class="md-sec md-journey" id="journey">
+  <div class="md-wrap">
+    <div class="md-journey__in">
+      <header class="md-journey__head">
+        <p class="md-label md-rv">PATIENT JOURNEY<span>환자가 병원을 고르는 방법</span></p>
+        <h2 class="md-h2 md-rv" style="--d:.08s">지금 이 순간에도, 환자는<br><em>검색과 리뷰</em>로 병원을 고릅니다<i class="md-dot">.</i></h2>
+        <p class="md-body md-rv" style="--d:.16s">환자는 스마트폰으로 ‘갈 만한 병원’을 검색하고,<br>병원 정보와 후기를 비교한 뒤 병원을 정합니다.</p>
+      </header>
+      <!-- 3쪽에서 "카페·지식iN"은 빼고, 당근 동네병원을 "찾는다"에 넣었습니다 -->
+      <ol class="md-stairs" id="mdStairs">
+        <li class="md-step md-rv" style="--i:1;--d:.05s"><span class="md-step__no">01</span><strong class="md-step__verb">찾는다</strong><ul><li>네이버 플레이스</li><li>구글 플레이스</li><li>당근 동네병원</li><li>내비게이션 등록</li></ul></li>
+        <li class="md-step md-rv" style="--i:2;--d:.15s"><span class="md-step__no">02</span><strong class="md-step__verb">검색한다</strong><ul><li>네이버 검색광고</li><li>브랜드 블로그</li></ul></li>
+        <li class="md-step md-rv" style="--i:3;--d:.25s"><span class="md-step__no">03</span><strong class="md-step__verb">비교한다</strong><ul><li>의료정보 앱</li><li>인스타그램</li></ul></li>
+        <li class="md-step md-rv" style="--i:4;--d:.35s"><span class="md-step__no">04</span><strong class="md-step__verb">확신한다</strong><ul><li>유튜브</li><li>언론보도</li><li>리뷰 관리</li><li>후기 탐색</li></ul></li>
+        <li class="md-step md-rv is-on" style="--i:5;--d:.45s"><span class="md-step__no">05</span><strong class="md-step__verb">예약한다</strong><ul><li>랜딩페이지</li><li>홈페이지</li><li>카카오톡 채널</li></ul></li>
+      </ol>
+      <div class="md-journey__close md-rv" style="--d:.5s">
+        <p class="md-body">그래서 이제는 원장님의 실력을<br>어떻게 알릴 것인가를 함께 고민해야 합니다.</p>
+        <p class="md-lead">마케팅의 모든 구간을 <em>통합 컨트롤</em>,<br>애드코드의 기본입니다<i class="md-dot">.</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 WHY ADCODE — 제안서 4~6쪽. 페이지의 유일한 블랙 섹션 ===== -->
+<section class="md-sec md-why" id="why" aria-labelledby="mdWhyTitle">
+  <div class="md-wrap">
+    <p class="md-label md-rv">WHY ADCODE</p>
+    <h2 class="md-sr" id="mdWhyTitle">애드코드가 지키는 세 가지 원칙</h2>
+    <div class="md-why__stage md-rv" style="--d:.08s" id="mdWhy">
+      <article class="md-why__item is-on" id="mdWhy-0" role="tabpanel" aria-labelledby="mdWhyTab-0">
+        <h3 class="md-why__say">심의는 마지막 관문이 아니라<br><span class="md-br">[</span> <em>첫 설계 기준</em> <span class="md-br">]</span>입니다<i class="md-dot">.</i></h3>
+        <div class="md-why__body">
+          <p>의료광고는 심의에서 반려되면 전체 마케팅 집행 일정에 차질이 발생합니다.<br>그래서 애드코드는 원스톱으로 기획 단계부터 심의 기준을 반영하고, 심의 접수까지 대행합니다.</p>
+          <p class="md-why__note"><span class="md-tag">심의 고려</span>아래 상품에 붙는 이 표시가 이 원칙입니다.</p>
+        </div>
+      </article>
+      <article class="md-why__item" id="mdWhy-1" role="tabpanel" aria-labelledby="mdWhyTab-1" aria-hidden="true">
+        <h3 class="md-why__say">기획부터 제작까지<br><span class="md-br">[</span> <em>한 팀</em> <span class="md-br">]</span>으로<i class="md-dot">.</i></h3>
+        <div class="md-why__body">
+          <p>인하우스 콘텐츠 제작 능력이 없으면 작업 속도도 퀄리티도 불안해집니다.<br>애드코드는 자체 콘텐츠 제작력을 바탕으로 최상의 결과물을 만듭니다.</p>
+        </div>
+      </article>
+      <article class="md-why__item" id="mdWhy-2" role="tabpanel" aria-labelledby="mdWhyTab-2" aria-hidden="true">
+        <h3 class="md-why__say">환자가 가장 먼저 보는 AI 요약,<br><span class="md-br">[</span> <em>GEO 최적화</em> <span class="md-br">]</span>로 준비합니다<i class="md-dot">.</i></h3>
+        <div class="md-why__body">
+          <p>검색 결과를 누르기 전에 AI가 정리한 답을 먼저 읽는 환자가 늘고 있습니다.<br>그래서 병원 정보와 콘텐츠를 AI가 읽고 인용하기 쉬운 구조로 최적화합니다.<br>노출을 약속하지는 않습니다. 노출될 수 있는 조건을 갖춥니다.</p>
+          <!-- TODO: GEO 한 줄 풀이는 추가한 문장입니다 -->
+          <p class="md-why__note"><span class="md-tag md-tag--ai">AI 검색 대응</span>GEO는 AI 검색과 요약에 인용되기 쉽도록 콘텐츠를 정비하는 작업입니다.</p>
+        </div>
+      </article>
+    </div>
+    <div class="md-why__tabs md-rv" style="--d:.16s" role="tablist" aria-label="세 가지 원칙">
+      <span class="md-why__bar" aria-hidden="true"></span>
+      <button class="md-why__tab" type="button" role="tab" id="mdWhyTab-0" aria-controls="mdWhy-0" aria-selected="true"><small>원칙 1</small>심의</button>
+      <button class="md-why__tab" type="button" role="tab" id="mdWhyTab-1" aria-controls="mdWhy-1" aria-selected="false" tabindex="-1"><small>원칙 2</small>제작</button>
+      <button class="md-why__tab" type="button" role="tab" id="mdWhyTab-2" aria-controls="mdWhy-2" aria-selected="false" tabindex="-1"><small>원칙 3</small>AI 검색</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 PRODUCTS — 제안서 7~21쪽. 상품 13개를 누르지 않아도 보이게 그림 타일로 펼쳐 놓음.
+     타일마다 상품을 나타내는 그림 기호 + 이름 + 한 문장 + 표시. 타일 색은 PART별로: 필수 채널 세팅 검정 / 마케팅 상품 종이색 / 선택 상품 흰 바탕에 테두리.
+     색 구분은 제목 오른쪽의 한 줄 범례로만 알려 줌 ===== -->
+<!-- TODO: 묶음 안의 상품 배치와 순서는 제가 정했습니다. 로컬 바이럴은 뺌 -->
+<!-- TODO: 타일의 그림 기호 13개는 제가 그렸습니다(이미지 파일이 아니라 SVG 도형). 특정 서비스의 로고는 쓰지 않았습니다.
+     지도 핀 / 웹 화면 / 돋보기 / 심의 통과 문서 / 연필 / 확성기 / 게시물과 하트 / 앱 목록 / 동네 반경 / 넓어지는 칸 / 말풍선 / 별점 / 재생 -->
+<!-- TODO: PART 설명 칸(PART 1~3 소개 문장, "신규 개원 병원 / 기존 병원", "병원 브랜딩 구축", "신환 유치", "병원의 재내원으로", "병원의 신뢰로")은 뺐습니다.
+     다시 넣을 문장은 이전 판 index-v11.html 에 있습니다. 상품별 상세 설명은 index-v9.html 에 있습니다 -->
+<section class="md-sec md-prod" id="products">
+  <div class="md-wrap">
+    <header class="md-prod__head">
+      <div>
+        <p class="md-label md-rv">PRODUCTS<span>상품 구성</span></p>
+        <!-- 메모해 두신 문구 -->
+        <h2 class="md-h2 md-rv" style="--d:.08s">다양한 매체를 <em>성과</em>로<i class="md-dot">.</i></h2>
+      </div>
+      <ul class="md-prod__key md-rv" style="--d:.16s" aria-hidden="true">
+        <li class="md-key md-key--1">필수 채널 세팅</li>
+        <li class="md-key md-key--2">마케팅 상품</li>
+        <li class="md-key md-key--3">선택 상품</li>
+      </ul>
+    </header>
+
+    <div class="md-prod__board">
+
+      <!-- PART 1 필수 채널 세팅 패키지 (제안서 7~9쪽, 11쪽) -->
+      <article class="md-tile md-tile--1 md-rv" style="--d:.04s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" d="M67 115C67 115 37 79 37 51a30 30 0 0 1 60 0C97 79 67 115 67 115Z"/></g><path class="md-fg" d="M60 108C60 108 30 72 30 44a30 30 0 0 1 60 0C90 72 60 108 60 108Z"/><circle class="md-fa" cx="60" cy="44" r="12"/></svg>
+          <p class="md-tags"><span class="md-tag md-tag--ai" data-s="AI">AI 검색 대응</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">필수 채널 세팅: </span>지도와 플레이스</h4>
+        <p class="md-tile__say"><span>지도에 없는 병원은</span> <span>환자에게 없는 병원입니다.</span></p>
+      </article>
+      <article class="md-tile md-tile--1 md-rv" style="--d:.10s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><rect class="md-fs" x="16" y="26" width="96" height="78"/></g><rect class="md-fg" x="8" y="18" width="96" height="78"/><circle class="md-fk" cx="18" cy="27.5" r="3"/><circle class="md-fk" cx="28" cy="27.5" r="3"/><circle class="md-fk" cx="38" cy="27.5" r="3"/><rect class="md-fk" x="14" y="37" width="84" height="53"/><rect class="md-fa" x="20" y="43" width="40" height="41"/><rect class="md-fg" x="66" y="43" width="26" height="7"/><rect class="md-fg" x="66" y="56" width="26" height="7"/><rect class="md-fg" x="66" y="69" width="16" height="7"/></svg>
+          <p class="md-tags"><span class="md-tag md-tag--ai" data-s="AI">AI 검색 대응</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">필수 채널 세팅: </span>홈페이지와 랜딩페이지</h4>
+        <p class="md-tile__say"><span>신환의 관심을</span> <span>예약으로 바꾸는 첫 관문.</span></p>
+      </article>
+      <article class="md-tile md-tile--1 md-rv" style="--d:.16s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><circle class="md-ls" cx="55" cy="53" r="31" stroke-width="14"/></g><circle class="md-fk" cx="48" cy="46" r="31"/><circle class="md-lg" cx="48" cy="46" r="31" stroke-width="14"/><path class="md-la" d="M73 71l31 31" stroke-width="15"/></svg>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">필수 채널 세팅: </span>네이버 검색광고</h4>
+        <p class="md-tile__say"><span>개원 첫 달,</span> <span>자연 노출은 없습니다.</span></p>
+      </article>
+      <!-- 메모해 두신 문구 -->
+      <article class="md-tile md-tile--1 md-rv" style="--d:.22s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" d="M25 17h44l22 22v70H25z"/></g><path class="md-fg" d="M18 10h44l22 22v70H18z"/><path class="md-fs" d="M62 10v22h22z"/><rect class="md-fk" x="28" y="44" width="36" height="6"/><rect class="md-fk" x="28" y="58" width="24" height="6"/><circle class="md-fa" cx="82" cy="84" r="24"/><path class="md-lk" d="M70 84l9 9 15-17" stroke-width="7"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">필수 채널 세팅: </span>의료광고 심의 대행</h4>
+        <p class="md-tile__say"><span>복잡하고 어려운</span> <span>의료광고 심의,</span> <span>소재 제작부터 등록까지.</span></p>
+      </article>
+      <!-- PART 2 마케팅 상품 (제안서 10쪽, 12~17쪽) -->
+      <!-- TODO: 제안서에 이 상품만 한 문장이 없어 제가 쓴 문장입니다 -->
+      <article class="md-tile md-tile--2 md-rv" style="--d:.28s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" transform="translate(11 13) rotate(40 60 58)" d="M50 6h20v70L60 98 50 76z"/></g><g transform="translate(4 6) rotate(40 60 58)"><rect class="md-fa" x="50" y="6" width="20" height="13"/><rect class="md-fg" x="50" y="19" width="20" height="57"/><path class="md-fs" d="M50 76h20L60 98z"/><path class="md-fg" d="M55.5 88h9L60 98z"/></g><path class="md-la" d="M6 99h37" stroke-width="7"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span><span class="md-tag md-tag--ai" data-s="AI">AI 검색 대응</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">마케팅 상품: </span>브랜드 블로그</h4>
+        <p class="md-tile__say"><span>환자의 질문에,</span> <span>병원이 먼저 답합니다.</span></p>
+      </article>
+      <article class="md-tile md-tile--2 md-rv" style="--d:.04s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" d="M21 53h14l46-24v72L35 77H21z"/></g><path class="md-fg" d="M14 46h14l46-24v72L28 70H14z"/><path class="md-fg" d="M31 74l15 8-3 20H31z"/><path class="md-la" d="M86 45a19 19 0 0 1 0 26" stroke-width="7"/><path class="md-la" d="M95 31a38 38 0 0 1 0 54" stroke-width="7"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span><span class="md-tag md-tag--ai" data-s="AI">AI 검색 대응</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">마케팅 상품: </span>언론보도</h4>
+        <p class="md-tile__say"><span>의료 기사 검색 내역은</span> <span>신환의 신뢰도를 높입니다.</span></p>
+      </article>
+      <article class="md-tile md-tile--2 md-rv" style="--d:.10s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><rect class="md-fs" x="38" y="10" width="68" height="68"/></g><rect class="md-fg" x="14" y="34" width="68" height="68"/><path class="md-fa" d="M48 90C30 76 25 67 25 59a11.6 11.6 0 0 1 23-3a11.6 11.6 0 0 1 23 3c0 8-5 17-23 31z"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">마케팅 상품: </span>SNS 콘텐츠</h4>
+        <p class="md-tile__say"><span>병원의 첫인상은</span> <span>피드에서 정해집니다.</span></p>
+      </article>
+      <article class="md-tile md-tile--2 md-rv" style="--d:.16s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><rect class="md-fs" x="41" y="13" width="56" height="102" rx="9"/></g><rect class="md-fg" x="33" y="5" width="56" height="102" rx="9"/><rect class="md-fk" x="39" y="17" width="44" height="74"/><rect class="md-fa" x="44" y="22" width="34" height="20"/><rect class="md-fg" x="44" y="48" width="34" height="8"/><rect class="md-fg" x="44" y="62" width="34" height="8"/><rect class="md-fg" x="44" y="76" width="22" height="8"/><rect class="md-fk" x="53" y="97" width="16" height="4" rx="2"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">마케팅 상품: </span>의료정보 앱</h4>
+        <p class="md-tile__say"><span>결정 직전의 환자는</span> <span>앱에서 비교합니다.</span></p>
+      </article>
+      <article class="md-tile md-tile--2 md-rv" style="--d:.22s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><circle class="md-fs" cx="62" cy="62" r="52"/></g><circle class="md-fg" cx="56" cy="56" r="36"/><path class="md-fa" d="M56 36l20 18h-6v20H42V54h-6z"/><rect class="md-fg" x="52" y="62" width="8" height="12"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span><span class="md-tag md-tag--ai" data-s="AI">AI 검색 대응</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">마케팅 상품: </span>당근 동네광고</h4>
+        <p class="md-tile__say"><span>관심은 당근으로,</span> <span>신환은 병원으로.</span></p>
+      </article>
+      <article class="md-tile md-tile--2 md-rv" style="--d:.28s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="md-ls" x="13" y="13" width="94" height="94" stroke-width="6"/><rect class="md-fg" x="10" y="60" width="50" height="50"/><g class="md-sh"><path class="md-la" d="M62 58l28-28" stroke-width="10"/><path class="md-fa" d="M100 20v36L64 20z"/></g></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">마케팅 상품: </span>검색광고 확장</h4>
+        <p class="md-tile__say"><span>성과가 숫자로 보이는</span> <span>가장 빠른 광고입니다.</span></p>
+      </article>
+      <!-- PART 3 선택 상품 (제안서 18~21쪽) -->
+      <article class="md-tile md-tile--3 md-rv" style="--d:.04s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" d="M40 12h72v54H40z"/></g><path class="md-fg" d="M8 34h80v56H44l-20 20V90H8z"/><circle class="md-fa" cx="30" cy="62" r="6"/><circle class="md-fa" cx="48" cy="62" r="6"/><circle class="md-fa" cx="66" cy="62" r="6"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span><span class="md-tag md-tag--ai" data-s="AI">AI 검색 대응</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">선택 상품: </span>카카오톡 채널 구축</h4>
+        <p class="md-tile__say"><span>환자와 소통하는</span> <span>또 하나의 데스크.</span></p>
+      </article>
+      <article class="md-tile md-tile--3 md-rv" style="--d:.10s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" transform="translate(7 7)" d="M56 10l11.5 32.2 34.2 1L74.6 64l9.6 32.8L56 77.5 27.8 96.8 37.5 64 10.4 43.2l34.1-1z"/></g><path class="md-fg" d="M56 10l11.5 32.2 34.2 1L74.6 64l9.6 32.8L56 77.5 27.8 96.8 37.5 64 10.4 43.2l34.1-1z"/><path class="md-fa" d="M56 10l11.5 32.2 34.2 1L74.6 64l9.6 32.8L56 77.5z"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">선택 상품: </span>리뷰 관리</h4>
+        <p class="md-tile__say"><span>환자는 예약 직전에</span> <span>리뷰를 봅니다.</span></p>
+      </article>
+      <article class="md-tile md-tile--3 md-rv" style="--d:.16s">
+        <div class="md-tile__art">
+          <svg class="md-pic" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="md-sh"><path class="md-fs" d="M35 15v72l62-36z"/></g><path class="md-fg" d="M28 8v72l62-36z"/><rect class="md-fs" x="12" y="99" width="96" height="6"/><rect class="md-fa" x="12" y="99" width="40" height="6"/><circle class="md-fa" cx="54" cy="102" r="8"/></svg>
+          <p class="md-tags"><span class="md-tag" data-s="심의">심의 고려</span></p>
+        </div>
+        <h4 class="md-tile__name"><span class="md-sr">선택 상품: </span>유튜브</h4>
+        <p class="md-tile__say"><span>의료진의 설명만큼</span> <span>강한 신뢰는 없습니다.</span></p>
+      </article>
+      <!-- 메모해 두신 문구. 마지막 줄의 남는 칸에 놓임 -->
+      <p class="md-prod__catch md-rv" style="--d:.22s"><span>놓친 건 채워드리고,</span> <span>필요한 것만 쏙쏙<i class="md-dot">.</i></span></p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 CONTACT — 제안서 23~24쪽. 맺음 문장(왼쪽) + 다른 페이지 바로가기(오른쪽). 담당자 이름·연락처는 넣지 않음 ===== -->
+<section class="md-sec md-sec--paper md-contact" id="contact">
+  <div class="md-wrap">
+    <p class="md-label md-rv">CONTACT</p>
+    <div class="md-contact__grid">
+      <div>
+        <h2 class="md-h2 md-rv" style="--d:.08s">3개월 뒤에도<br><em>같은 고민</em>을 하시겠습니까<i class="md-dot">?</i></h2>
+        <p class="md-body md-rv" style="--d:.16s">원장님의 진료 철학과 병원의 강점을 이해하는 파트너와 함께, 지금 준비를 시작하실 때입니다.<br>복잡한 마케팅 용어 대신 이해하기 쉬운 말과 숫자로 설명드리겠습니다.</p>
+        <div class="md-contact__act md-rv" style="--d:.28s">
+          <a class="md-btn" href="#contact" data-open-contact>병원 마케팅 상담하기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <nav class="md-menu md-rv" style="--d:.2s" aria-label="서비스 메뉴">
+        <a href="/media-network">MEDIA NETWORK<i>.</i></a>
+        <a href="/total-marketing">TOTAL MARKETING<i>.</i></a>
+        <a href="/viral">VIRAL<i>.</i></a>
+        <a href="/medical-marketing" aria-current="page">MEDICAL MARKETING<i>.</i></a>
+        <a href="/brand-namuwiki">WIKI<i>.</i></a>
+        <a href="#contact" data-open-contact>CONTACT<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="left">
+        <img src="/public/logo/ad_code_logo.png" alt="애드코드 ADCODE" />
+        <span>PRACTICAL BRAND SOLUTION</span>
+      </div>
+      <div class="center">© 2025 ADCODEMARKETING. All rights reserved.</div>
+      <div class="right">
+        <a href="#" class="legal-link" data-modal="terms">Terms of Use</a>
+        <a href="#" class="legal-link" data-modal="privacy">Privacy Policy</a>
+        <a href="#" class="legal-link" data-modal="cookie">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="rail" aria-label="Quick links">
+    <a href="#contact" data-open-contact aria-label="문의하기">
+      <svg viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span class="tip">문의하기</span>
+    </a>
+    <a href="https://blog.naver.com/adcode_mkt" target="_blank" rel="noopener" class="blog" aria-label="블로그">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g transform="translate(0 -1)">
+          <text class="blog-word" x="12" y="12" text-anchor="middle" dominant-baseline="central">blog</text>
+        </g>
+      </svg>
+      <span class="tip">블로그</span>
+    </a>
+    <a href="https://pf.kakao.com/_myebn/chat" target="_blank" rel="noopener" class="kakao" aria-label="카카오톡 채널">
+      <span class="bubble">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4C7.03 4 3 7.13 3 11c0 2.48 1.66 4.65 4.16 5.88L6.3 20c-.07.25.21.45.42.3l3.74-2.45c.5.07 1.02.1 1.54.1 4.97 0 9-3.13 9-7s-4.03-7-9-7Z" />
+        </svg>
+        <span class="talk">TALK</span>
+      </span>
+      <span class="tip">카카오톡 채널</span>
+    </a>
+  </nav>
+
+  <div class="policy-modal" id="modal-terms" role="dialog" aria-modal="true" aria-label="이용약관">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="닫기">&times;</button>
+      <h2>이용약관</h2>
+      <p>이 약관은 애드코드마케팅(이하 "회사")이 제공하는 서비스의 이용 조건 및 절차를 규정합니다.</p>
+    </div>
+  </div>
+  <div class="policy-modal" id="modal-privacy" role="dialog" aria-modal="true" aria-label="개인정보 처리방침">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="닫기">&times;</button>
+      <h2>개인정보 처리방침</h2>
+      <p>회사는 관련 법령에 따라 이용자의 개인정보를 보호합니다.</p>
+    </div>
+  </div>
+  <div class="policy-modal" id="modal-cookie" role="dialog" aria-modal="true" aria-label="쿠키 정책">
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="닫기">&times;</button>
+      <h2>쿠키 정책</h2>
+      <p>회사는 서비스 개선을 위해 쿠키를 사용할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const open = (id) => document.getElementById(id)?.classList.add('open');
+      const closeAll = () => document.querySelectorAll('.policy-modal.open').forEach((m) => m.classList.remove('open'));
+      document.querySelectorAll('.legal-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          open('modal-' + link.dataset.modal);
+        });
+      });
+      document.querySelectorAll('.policy-modal').forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target.closest('[data-close]')) closeAll();
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+      window.__openModal = open;
+    })();
+  </script>
+  <script src="/medical-marketing.js?v=1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/supabase-config.js"></script>
+  <script src="/assets/js/supabase-client.js"></script>
+  <script src="/contact-modal.js?v=3"></script>
+  <script src="/assets/js/contact-form.js"></script>
+
+</body>
+
+</html>
