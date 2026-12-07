@@ -1,11 +1,12 @@
 /* Shared CONTACT modal — inject + open/close for all pages */
 (function () {
-  var SERVICES = ['미디어 네트워크', '종합 마케팅', '바이럴', '병원 마케팅', '나무위키'];
+  // Wiki (모달 숨김) — '나무위키' 제외
+  var SERVICES = ['미디어 네트워크', '종합 마케팅', '바이럴', '병원 마케팅' /* , '나무위키' */];
   var PAGE_SERVICE = {
     'page-media-network': '미디어 네트워크',
     'page-total-marketing': '종합 마케팅',
     'page-viral': '바이럴',
-    'page-namuwiki': '나무위키',
+    // 'page-namuwiki': '나무위키',
     'page-medical': '병원 마케팅'
   };
 
