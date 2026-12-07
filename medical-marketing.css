@@ -274,7 +274,7 @@ body.page-medical{margin:0;background:var(--snow)}
 .md-contact__act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:clamp(28px,3vw,48px)}
 .md-menu{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:clamp(2px,.4vw,6px);font-size:clamp(20px,2.1vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.35;text-align:right}
 .md-menu a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:color .2s}
-.md-menu a:hover,.md-menu a[aria-current]{color:var(--red)}
+.md-menu a:hover,.md-menu a.is-on{color:var(--red)}
 .md-menu a{gap:.25em}
 .md-menu i{margin-left:-.25em;color:var(--red)}
 .md-menu svg{width:.8em;height:.8em;color:var(--red)}

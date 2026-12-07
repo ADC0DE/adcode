@@ -189,4 +189,34 @@
     });
     watch(why, 0.4, function (on) { wOn = on; wRun(); });
   }
+
+  /* ---- 6. CONTACT 메뉴: 호버 없을 때 빨간 하이라이트 순회 ---- */
+  var menu = $('.md-menu');
+  if (menu && !reduce) {
+    var mItems = $$('a', menu);
+    if (mItems.length) {
+      var mCur = -1, mTimer = null, mHover = false;
+      var mShow = function (i) {
+        mCur = i;
+        mItems.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      };
+      mItems.forEach(function (el, i) {
+        el.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          mHover = true;
+          mShow(i);
+        });
+      });
+      menu.addEventListener('pointerleave', function () { mHover = false; });
+      watch(menu, 0.35, function (on) {
+        clearInterval(mTimer);
+        mTimer = null;
+        if (!on) return;
+        mShow(0);
+        mTimer = setInterval(function () {
+          if (!mHover) mShow((mCur + 1) % mItems.length);
+        }, 1800);
+      });
+    }
+  }
 })();
