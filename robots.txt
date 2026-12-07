@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Allow: /media-network
+Allow: /total-marketing
+Allow: /viral
+Allow: /medical-marketing
+
+Disallow: /about
+Disallow: /portfolio
+Disallow: /portfolio-detail
+Disallow: /brand-namuwiki
+Disallow: /brand-logo
+Disallow: /brand-homepage-blog
+Disallow: /content-blog
+Disallow: /content-instagram
+Disallow: /content-movie
+Disallow: /design
+Disallow: /design-sns
+Disallow: /design-detail
+Disallow: /design-work-detail
+Disallow: /performance
+Disallow: /offline
+Disallow: /admin
+Disallow: /components
+
+Sitemap: https://adcode.co.kr/sitemap.xml
